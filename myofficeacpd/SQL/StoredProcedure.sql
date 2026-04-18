@@ -1,0 +1,14 @@
+﻿CREATE PROC sp_GenerateId
+AS
+BEGIN
+    DECLARE @ID VARCHAR(10)
+
+    SELECT @ID =
+        'OF' +
+        RIGHT('000000' +
+        CAST(ISNULL(MAX(CAST(SUBSTRING(Id,3,6) AS INT)),0)+1 AS VARCHAR),6)
+    FROM Myoffice_ACPD
+
+    SELECT @ID AS NewId
+END
+GO
